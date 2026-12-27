@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Briefly AI transforms lengthy text into clear and meaningful summaries.">
+
+    <title>Briefly AI | Intelligent Text Summarizer</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Main application -->
+    <div class="app-container">
+
+        <!-- Navigation -->
+        <header class="navbar">
+
+            <div class="logo">
+                <span class="logo-icon">B</span>
+                <span>Briefly <span class="logo-ai">AI</span></span>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#workspace">Workspace</a>
+                <a href="#about">About</a>
+            </nav>
+
+            <button id="themeToggle" class="theme-toggle">
+                ☼
+            </button>
+
+        </header>
+
+
+        <!-- Hero section -->
+        <main id="home">
+
+            <section class="hero">
+
+                <div class="hero-badge">
+                    ✦ YOUR INTELLIGENT READING ASSISTANT
+                </div>
+
+                <h1>
+                    Understand more.
+                    <span>Read less.</span>
+                </h1>
+
+                <p>
+                    Transform lengthy documents, articles and
+                    research papers into concise, meaningful
+                    summaries with artificial intelligence.
+                </p>
+
+                <a href="#workspace" class="hero-button">
+                    Start summarizing →
+                </a>
+
+            </section>
+
+
+            <!-- Summarizer workspace -->
+            <section class="workspace" id="workspace">
+
+                <div class="workspace-heading">
+
+                    <div>
+                        <span class="section-label">
+                            YOUR WORKSPACE
+                        </span>
+
+                        <h2>AI Summarization Studio</h2>
+
+                        <p>
+                            Enter your content and let AI do the reading.
+                        </p>
+                    </div>
+
+                    <span class="workspace-status">
+                        ● Ready to process
+                    </span>
+
+                </div>
+
+
+                <!-- Editor panels -->
+                <div class="editor-grid">
+
+                    <!-- Input panel -->
+                    <div class="editor-card">
+
+                        <div class="card-heading">
+
+                            <h3>Original content</h3>
+
+                            <span>01 / INPUT</span>
+
+                        </div>
+<!-- DOCUMENT UPLOAD AREA -->
+<div class="upload-area" id="uploadArea">
+
+    <input
+        type="file"
+        id="uploadInput"
+        accept=".pdf,.docx,.txt"
+        hidden
+    >
+
+    <div class="upload-icon">☁</div>
+
+    <h3>Upload your document</h3>
+
+    <p>
+        Drag and drop your file here or
+        <button type="button" id="browseButton">
+            Browse files
+        </button>
+    </p>
+
+    <small>
+        Supported formats: PDF, DOCX, TXT · Maximum 10 MB
+    </small>
+
+    <p id="fileInfo"></p>
+
+    <p id="uploadStatus" aria-live="polite"></p>
+
+</div>
+<!-- END DOCUMENT UPLOAD AREA -->
+                        <textarea
+                            id="inputText"
+                            placeholder="Paste your article, research paper, notes or any lengthy text here..."
+                        ></textarea>
+
+                        <div class="input-footer">
+
+                            <span id="wordCount">
+                                0 words
+                            </span>
+
+                            <button id="clearButton">
+                                Clear
+                            </button>
+
+                        </div>
+
+
+                        <div class="summary-settings">
+
+                            <label for="summaryLength">
+                                SUMMARY LENGTH
+                            </label>
+
+                            <select id="summaryLength">
+
+                                <option value="short">
+                                    Short
+                                </option>
+
+                                <option value="medium" selected>
+                                    Medium
+                                </option>
+
+                                <option value="detailed">
+                                    Detailed
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <button id="summarizeButton">
+                            ✦ Generate Summary
+                            <span>→</span>
+                        </button>
+
+                    </div>
+
+
+                    <!-- Output panel -->
+                    <div class="editor-card">
+
+                        <div class="card-heading">
+
+                            <h3>AI Summary</h3>
+
+                            <span>02 / OUTPUT</span>
+
+                        </div>
+
+                        <div id="summaryOutput">
+
+                            <div class="empty-state">
+
+                                <div class="empty-icon">✧</div>
+
+                                <h3>Your summary awaits</h3>
+
+                                <p>
+                                    Your AI-generated summary
+                                    will appear here.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="output-footer">
+
+                            <span id="summaryWordCount">
+                                0 words
+                            </span>
+
+                            <button id="copyButton">
+                                Copy summary
+                            </button> 
+                            <button id="downloadButton" type="button">
+    <span>↓</span> Download Summary
+</button>
+<button id="downloadPdfButton" type="button">
+    <span>↓</span> Download PDF
+</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+<!-- SUMMARY HISTORY SECTION -->
+<section class="history-section" id="history">
+    <div class="history-heading">
+        <div>
+            <span class="section-label">YOUR ACTIVITY</span>
+            <h2>Summary History</h2>
+            <p>Revisit your previously generated summaries.</p>
+        </div>
+
+        <button id="refreshHistory" type="button">
+            ↻ Refresh History
+        </button>
+    </div>
+
+    <div id="historyList" class="history-list">
+        <p class="history-loading">Loading your summaries...</p>
+    </div>
+</section>
+<!-- END SUMMARY HISTORY SECTION -->
+        <!-- Footer -->
+        <footer id="about">
+
+            <div class="logo">
+                <span class="logo-icon">B</span>
+                Briefly <span class="logo-ai">AI</span>
+            </div>
+
+            <p>
+                Making information simpler, one summary at a time.
+                <p class="developer-credit">
+    DEVELOPED BY C.CORPORAL PIYUSH SHARMA
+</p>
+            </p>
+
+            <span>© 2026 Briefly AI | Minor Project</span>
+
+        </footer>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+</html>
+

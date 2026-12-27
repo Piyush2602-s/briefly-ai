@@ -1,0 +1,1100 @@
+
+/* =========================================
+   BRIEFLY AI - DESIGN SYSTEM
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #090D1A;
+    --surface: #11182A;
+    --surface-light: #192239;
+
+    --primary: #9875FF;
+    --primary-dark: #7551E8;
+    --secondary: #55D9E8;
+
+    --text: #F4F5FF;
+    --muted: #929CB5;
+
+    --border: rgba(255, 255, 255, 0.09);
+
+    --gradient: linear-gradient(
+        110deg,
+        #9875FF,
+        #6475FF,
+        #55D9E8
+    );
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+button,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Main application */
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background decoration */
+
+.app-container::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    background: #7541E8;
+    opacity: 0.10;
+    filter: blur(150px);
+    border-radius: 50%;
+    top: 100px;
+    left: -250px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.app-container::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    background: #1BBDD0;
+    opacity: 0.08;
+    filter: blur(140px);
+    border-radius: 50%;
+    right: -220px;
+    top: 600px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 25px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid var(--border);
+}
+
+/* Brand logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+.logo-icon {
+    width: 37px;
+    height: 37px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    background: var(--gradient);
+    color: #090D1A;
+
+    font-size: 22px;
+    font-weight: 800;
+
+    box-shadow: 0 5px 20px rgba(152,117,255,0.25);
+}
+
+.logo-ai {
+    color: var(--primary);
+}
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* Theme toggle */
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    font-size: 20px;
+
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    border-color: var(--primary);
+    transform: rotate(15deg);
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    width: 100%;
+    max-width: 900px;
+
+    margin: 100px auto 120px;
+    padding: 0 25px;
+
+    text-align: center;
+}
+
+/* Hero badge */
+
+.hero-badge {
+    display: inline-block;
+
+    padding: 9px 17px;
+
+    border: 1px solid rgba(152,117,255,0.25);
+    border-radius: 30px;
+
+    background: rgba(152,117,255,0.08);
+
+    color: #C1ACFF;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 30px;
+}
+
+/* Main headline */
+
+.hero h1 {
+    font-size: clamp(43px, 7vw, 76px);
+
+    font-weight: 800;
+    line-height: 1.13;
+
+    letter-spacing: -3.5px;
+
+    margin-bottom: 25px;
+}
+
+/* Gradient headline */
+
+.hero h1 span {
+    display: block;
+
+    background: var(--gradient);
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+}
+
+/* Description */
+
+.hero p {
+    max-width: 650px;
+
+    margin: auto;
+
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Hero button */
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: 35px;
+
+    padding: 15px 25px;
+
+    border-radius: 12px;
+
+    background: var(--gradient);
+
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: 0 10px 35px rgba(117,81,232,0.25);
+
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 15px 40px rgba(117,81,232,0.4);
+}
+
+/* =========================================
+   SUMMARIZATION WORKSPACE
+========================================= */
+
+.workspace {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 25px;
+}
+
+/* Workspace heading */
+
+.workspace-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.workspace-heading h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 8px 0;
+}
+
+.workspace-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.workspace-status {
+    color: #65E6B4;
+    background: rgba(101,230,180,0.08);
+    border: 1px solid rgba(101,230,180,0.18);
+    border-radius: 25px;
+    padding: 9px 14px;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   EDITOR GRID AND CARDS
+========================================= */
+
+.editor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.editor-card {
+    min-width: 0;
+    min-height: 490px;
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 15px 45px rgba(0,0,0,0.12);
+
+    transition:
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.editor-card:hover {
+    border-color: rgba(152,117,255,0.35);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.2);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.card-heading h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.card-heading span {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   INPUT TEXT AREA
+========================================= */
+
+.editor-card textarea {
+    width: 100%;
+    min-height: 230px;
+    flex: 1;
+
+    resize: vertical;
+
+    padding: 18px;
+
+    background: var(--surface-light);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    outline: none;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    transition: border-color 0.3s ease;
+}
+
+.editor-card textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(152,117,255,0.08);
+}
+
+.editor-card textarea::placeholder {
+    color: #77839F;
+}
+
+/* Input footer */
+
+.input-footer,
+.output-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 15px 0;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+#clearButton {
+    background: transparent;
+    border: none;
+
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#clearButton:hover {
+    color: var(--secondary);
+}
+
+
+/* =========================================
+   SUMMARY SETTINGS
+========================================= */
+
+.summary-settings {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.summary-settings label {
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.summary-settings select {
+    background: var(--surface-light);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 10px 13px;
+
+    outline: none;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.summary-settings select:focus {
+    border-color: var(--primary);
+}
+
+.summary-settings select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+
+/* =========================================
+   GENERATE SUMMARY BUTTON
+========================================= */
+
+#summarizeButton {
+    width: 100%;
+    padding: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--gradient);
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: 0 8px 25px rgba(117,81,232,0.2);
+
+    transition: all 0.3s ease;
+}
+
+#summarizeButton span {
+    margin-left: auto;
+}
+
+#summarizeButton:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 30px rgba(117,81,232,0.35);
+}
+
+#summarizeButton:active {
+    transform: scale(0.98);
+}
+
+#summarizeButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   AI SUMMARY OUTPUT
+========================================= */
+
+#summaryOutput {
+    flex: 1;
+    min-height: 230px;
+
+    padding: 22px;
+
+    background: var(--surface-light);
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    overflow-wrap: anywhere;
+}
+
+/* Empty output state */
+
+.empty-state {
+    min-height: 225px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.empty-icon {
+    width: 55px;
+    height: 55px;
+
+    display: grid;
+    place-items: center;
+
+    margin-bottom: 17px;
+
+    border-radius: 16px;
+
+    background: rgba(152,117,255,0.1);
+
+    color: var(--primary);
+
+    font-size: 30px;
+}
+
+.empty-state h3 {
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 9px;
+}
+
+.empty-state p {
+    max-width: 250px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Generated summary text */
+
+.summary-text {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+}
+
+/* Output footer */
+
+#copyButton {
+    padding: 9px 14px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--surface-light);
+    color: var(--text);
+
+    font-size: 11px;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+#copyButton:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    max-width: 1150px;
+    margin: 110px auto 0;
+    padding: 28px 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer > span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+
+    .workspace {
+        padding: 0 20px;
+    }
+
+    .editor-grid {
+        gap: 15px;
+    }
+
+    .editor-card {
+        padding: 18px;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+
+}
+
+/* Mobile phones */
+
+@media (max-width: 650px) {
+
+    .navbar {
+        padding: 18px 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        margin: 65px auto 80px;
+        padding: 0 20px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .workspace-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .workspace-heading h2 {
+        font-size: 24px;
+    }
+
+    .editor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-card {
+        min-height: 450px;
+        padding: 20px;
+    }
+
+    .editor-card textarea {
+        min-height: 200px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        margin-top: 70px;
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+/* Small phones */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-badge {
+        font-size: 8px;
+    }
+
+    .workspace {
+        padding: 0 14px;
+    }
+
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    animation: fadeInUp 0.8s ease both;
+}
+
+.workspace {
+    animation: fadeInUp 1s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ==========================================
+   BRIEFLY AI - DOCUMENT UPLOAD AREA
+========================================== */
+
+.upload-area {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1.5px dashed rgba(153, 120, 255, 0.55);
+    border-radius: 15px;
+    background: rgba(139, 92, 246, 0.055);
+    transition: all 0.3s ease;
+}
+
+.upload-area:hover,
+.upload-area.drag-active {
+    border-color: #9875ff;
+    background: rgba(139, 92, 246, 0.13);
+    transform: translateY(-2px);
+}
+
+.upload-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+    color: #9875ff;
+}
+
+.upload-area h3 {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.upload-area p {
+    color: #a5abc0;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.upload-area button {
+    border: none;
+    background: transparent;
+    color: #9875ff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.upload-area button:hover {
+    color: #55d9e8;
+}
+
+.upload-area button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+.upload-area small {
+    color: #858da5;
+    font-size: 11px;
+}
+
+#fileInfo {
+    color: #55d9e8;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#uploadStatus {
+    color: #55d9e8;
+    font-weight: 600;
+}
+
+/* ==========================================
+   BRIEFLY AI - DOWNLOAD SUMMARY BUTTON
+========================================== */
+
+#downloadButton {
+    padding: 11px 18px;
+    margin-left: 10px;
+    border: 1px solid rgba(153, 120, 255, 0.5);
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.12);
+    color: #b99cff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#downloadButton:hover {
+    background: rgba(139, 92, 246, 0.25);
+    border-color: #9875ff;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#downloadButton:active {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   BRIEFLY AI - PDF DOWNLOAD BUTTON
+========================================== */
+
+#downloadPdfButton {
+    padding: 11px 18px;
+    margin-left: 10px;
+    border: 1px solid rgba(85, 217, 232, 0.45);
+    border-radius: 10px;
+    background: rgba(85, 217, 232, 0.08);
+    color: #55d9e8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#downloadPdfButton:hover {
+    background: rgba(85, 217, 232, 0.2);
+    border-color: #55d9e8;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+#downloadPdfButton:active {
+    transform: translateY(0);
+}
+
+#downloadPdfButton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+/* ==========================================
+   BRIEFLY AI - SUMMARY HISTORY
+========================================== */
+
+.history-section {
+    max-width: 1100px;
+    margin: 70px auto;
+    padding: 35px;
+    border: 1px solid rgba(153, 120, 255, 0.2);
+    border-radius: 20px;
+    background: rgba(139, 92, 246, 0.045);
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.history-heading h2 {
+    color: #ffffff;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.history-heading p {
+    color: #a5abc0;
+    font-size: 14px;
+}
+
+#refreshHistory {
+    padding: 12px 18px;
+    border: 1px solid rgba(153, 120, 255, 0.5);
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.12);
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#refreshHistory:hover {
+    background: rgba(139, 92, 246, 0.3);
+}
+
+.history-list {
+    display: grid;
+    gap: 16px;
+}
+
+.history-loading,
+.history-empty {
+    color: #a5abc0;
+    text-align: center;
+    padding: 25px;
+}
+
+.history-card {
+    padding: 20px;
+    border: 1px solid rgba(153, 120, 255, 0.2);
+    border-radius: 14px;
+    background: rgba(20, 25, 45, 0.7);
+}
+
+.history-card h3 {
+    color: #55d9e8;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.history-card p {
+    color: #d4d8e5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.history-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    color: #858da5;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .history-section {
+        padding: 20px;
+        margin: 40px 15px;
+    }
+
+    .history-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+.history-summary {
+    max-height: 85px;
+    overflow: hidden;
+    position: relative;
+}
+
+.history-summary.expanded {
+    max-height: none;
+}
+
+.view-summary-button {
+    margin-top: 12px;
+    padding: 8px 14px;
+    border: 1px solid rgba(153, 120, 255, 0.5);
+    border-radius: 8px;
+    background: transparent;
+    color: #55d9e8;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.view-summary-button:hover {
+    background: rgba(139, 92, 246, 0.12);
+}
+
+.developer-credit {
+    color: #9875ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-top: 12px;
+}
